@@ -1,5 +1,5 @@
 from db.query import get_all_quizzes
-from flask import redirect, url_for, session
+from flask import redirect, url_for, session, request
 from db.query import get_next_question
 
 def register_routes(app):
@@ -24,7 +24,7 @@ def register_routes(app):
 
         return redirect(url_for("question"))
 
-    @app.route("/question")
+    @app.route("/question", methods=["GET", "POST"])
     def question():
         quiz_id = session.get("quiz_id")
         last_id = session.get("last_id", 0)
@@ -32,24 +32,39 @@ def register_routes(app):
         if not quiz_id:
             return "No quiz selected"
 
+        # HANDLE POST (user submit jawaban)
+        if request.method == "POST":
+            user_answer = request.form.get("answer")
+            correct_answer = session.get("correct_answer")
+
+            if user_answer == correct_answer:
+                print("Correct!")
+            else:
+                print("Wrong!")
+
+            return redirect(url_for("question"))
+
+        # HANDLE GET (tampilkan soal)
         q = get_next_question(last_id, quiz_id)
 
         if not q:
             return "Quiz selesai!"
 
-        # update progress
+        # simpan jawaban benar di session
         session["last_id"] = q["id"]
+        session["correct_answer"] = q["answer"]
 
         html = f"""
         <h2>{q['question']}</h2>
-        <ul>
-            <li>{q['answer']}</li>
-            <li>{q['wrong1']}</li>
-            <li>{q['wrong2']}</li>
-            <li>{q['wrong3']}</li>
-        </ul>
 
-        <a href="/question">Next</a>
+        <form method="POST">
+            <input type="radio" name="answer" value="{q['answer']}"> {q['answer']}<br>
+            <input type="radio" name="answer" value="{q['wrong1']}"> {q['wrong1']}<br>
+            <input type="radio" name="answer" value="{q['wrong2']}"> {q['wrong2']}<br>
+            <input type="radio" name="answer" value="{q['wrong3']}"> {q['wrong3']}<br>
+
+            <button type="submit">Submit</button>
+        </form>
         """
 
         return html
