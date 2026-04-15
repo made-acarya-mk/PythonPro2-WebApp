@@ -2,6 +2,7 @@ from db.connection import get_connection
 from db.schema import create_tables
 from scripts.seed import seed_questions, seed_quiz, seed_quiz_content
 from db.query import get_questions_by_quiz_and_type, get_next_question
+from web.app import create_app
 
 def main():
   # connect to database
@@ -44,5 +45,8 @@ def main():
       input("Enter untuk lanjut...")
     
 
+app = create_app()
+
 if __name__ == "__main__":
-    main()
+    # main()
+    app.run(debug=True)

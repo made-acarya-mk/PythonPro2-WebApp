@@ -1,11 +1,11 @@
 # M6P4 Guide — Struktur Database (Quiz Project)
 
-## 🎯 Tujuan
+## Tujuan
 Memahami cara merancang database untuk aplikasi quiz yang akan dipakai sampai M6P8.
 
 ---
 
-## 🧠 Konsep Inti
+## Konsep Inti
 
 ### 1. Entity (Tabel)
 - `quiz` → daftar quiz
@@ -17,11 +17,11 @@ Memahami cara merancang database untuk aplikasi quiz yang akan dipakai sampai M6
   - 1 quiz → banyak soal
   - 1 soal → bisa ada di banyak quiz
 
-➡️ Solusi: pakai tabel penghubung (`quiz_content`)
+Solusi: pakai tabel penghubung (`quiz_content`)
 
 ---
 
-## 🏗️ Struktur Database
+## Struktur Database
 
 ```
 quiz (id, name)
@@ -31,7 +31,7 @@ quiz_content (id, quiz_id, question_id)
 
 ---
 
-## 🔑 Konsep Penting
+## Konsep Penting
 
 ### Primary Key
 - Identifier unik tiap data
@@ -44,7 +44,7 @@ quiz_content (id, quiz_id, question_id)
 
 ---
 
-## 💻 Perintah SQL Penting
+## Perintah SQL Penting
 
 - CREATE TABLE → bikin tabel
 - INSERT → tambah data
@@ -53,7 +53,7 @@ quiz_content (id, quiz_id, question_id)
 
 ---
 
-## 🔍 Query Relasi (Core Logic)
+## Query Relasi (Core Logic)
 
 Mengambil soal berdasarkan quiz:
 
@@ -66,7 +66,7 @@ WHERE qc.quiz_id = ?
 
 ---
 
-## 🧱 Struktur Project (Recommended)
+## Struktur Project (Recommended)
 
 ```
 quiz_project/
@@ -81,7 +81,7 @@ quiz_project/
 
 ---
 
-## 🧠 Cara Berpikir
+## Cara Berpikir
 
 1. Mulai dari kebutuhan (quiz app)
 2. Tentukan entity (quiz, question)
@@ -90,15 +90,15 @@ quiz_project/
 
 ---
 
-## ⚠️ Common Mistakes
+## Common Mistakes
 
-- ❌ Gabung semua data dalam 1 tabel
-- ❌ Tidak pakai foreign key
-- ❌ Hardcode data tanpa struktur
+- Gabung semua data dalam 1 tabel
+- Tidak pakai foreign key
+- Hardcode data tanpa struktur
 
 ---
 
-## 🚀 Output yang Harus Bisa
+## Output yang Harus Bisa
 
 - Membuat tabel dengan relasi
 - Mengisi data ke database
@@ -106,12 +106,12 @@ quiz_project/
 
 ---
 
-## 🔥 Next (M6P5)
+## Next (M6P5)
 
 Database ini akan dipakai untuk:
 - Menampilkan quiz di web
 - Mengambil soal satu per satu
 - Menyimpan progress user
 
-👉 Jadi pastikan struktur database sudah benar.
+Jadi pastikan struktur database sudah benar.
 

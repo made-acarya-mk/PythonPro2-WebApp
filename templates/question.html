@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+	</head>
+	<body>
+		{% if feedback %}
+		<p><b>{{ feedback }}</b></p>
+		{% endif %}
+
+		<h2>{{ question.question }}</h2>
+
+		<form method="POST">
+			<input type="radio" name="answer" value="{{ question.answer }}" /> {{
+			question.answer }}<br />
+			<input type="radio" name="answer" value="{{ question.wrong1 }}" /> {{
+			question.wrong1 }}<br />
+			<input type="radio" name="answer" value="{{ question.wrong2 }}" /> {{
+			question.wrong2 }}<br />
+			<input type="radio" name="answer" value="{{ question.wrong3 }}" /> {{
+			question.wrong3 }}<br />
+
+			<button type="submit">Submit</button>
+		</form>
+	</body>
+</html>
