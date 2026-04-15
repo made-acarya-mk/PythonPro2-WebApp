@@ -21,6 +21,7 @@ def register_routes(app):
     def start_quiz(quiz_id):
         session["quiz_id"] = quiz_id
         session["last_id"] = 0
+        session["score"] = 0
 
         return redirect(url_for("question"))
 
@@ -28,6 +29,7 @@ def register_routes(app):
     def question():
         quiz_id = session.get("quiz_id")
         last_id = session.get("last_id", 0)
+        
 
         if not quiz_id:
             return "No quiz selected"
@@ -38,23 +40,30 @@ def register_routes(app):
             correct_answer = session.get("correct_answer")
 
             if user_answer == correct_answer:
-                print("Correct!")
+                session["score"] += 1
+                session["feedback"] = "Correct!"
             else:
-                print("Wrong!")
+                session["feedback"] = "Wrong!"
 
             return redirect(url_for("question"))
 
         # HANDLE GET (tampilkan soal)
         q = get_next_question(last_id, quiz_id)
+        feedback = session.pop("feedback", None)
 
         if not q:
-            return "Quiz selesai!"
+            return redirect(url_for("result"))
 
         # simpan jawaban benar di session
         session["last_id"] = q["id"]
         session["correct_answer"] = q["answer"]
 
-        html = f"""
+        html = ""
+
+        if feedback:
+            html += f"<p><b>{feedback}</b></p>"
+
+        html += f"""
         <h2>{q['question']}</h2>
 
         <form method="POST">
@@ -68,3 +77,9 @@ def register_routes(app):
         """
 
         return html
+
+    @app.route("/result")
+    def result():
+        score = session.get("score", 0)
+
+        return f"<h1>Quiz selesai!</h1><p>Score kamu: {score}</p>"
