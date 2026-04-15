@@ -1,5 +1,5 @@
 from db.query import get_all_quizzes
-from flask import redirect, url_for
+from flask import redirect, url_for, session
 from db.query import get_next_question
 
 def register_routes(app):
@@ -19,14 +19,26 @@ def register_routes(app):
     
     @app.route("/start/<int:quiz_id>")
     def start_quiz(quiz_id):
-        return redirect(url_for("question", quiz_id=quiz_id))
+        session["quiz_id"] = quiz_id
+        session["last_id"] = 0
 
-    @app.route("/question/<int:quiz_id>")
-    def question(quiz_id):
-        q = get_next_question(0, quiz_id)
+        return redirect(url_for("question"))
+
+    @app.route("/question")
+    def question():
+        quiz_id = session.get("quiz_id")
+        last_id = session.get("last_id", 0)
+
+        if not quiz_id:
+            return "No quiz selected"
+
+        q = get_next_question(last_id, quiz_id)
 
         if not q:
-            return "No questions available"
+            return "Quiz selesai!"
+
+        # update progress
+        session["last_id"] = q["id"]
 
         html = f"""
         <h2>{q['question']}</h2>
@@ -36,6 +48,8 @@ def register_routes(app):
             <li>{q['wrong2']}</li>
             <li>{q['wrong3']}</li>
         </ul>
+
+        <a href="/question">Next</a>
         """
 
         return html
